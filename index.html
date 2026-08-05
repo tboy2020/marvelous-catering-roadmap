@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvelous — The Professional Caterer's Roadmap | Cornerstone Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2438;
+    --navy-2:#16324C;
+    --gold:#C9A227;
+    --gold-soft:#E4C766;
+    --verdigris:#3F7E74;
+    --verdigris-deep:#2C5B54;
+    --pepper:#B5432A;       /* accent for the African cuisine thread */
+    --cream:#FAF6EC;
+    --paper:#FFFDF7;
+    --ink:#22303C;
+    --muted:#5C6B78;
+    --line:#E3DAC3;
+    --shadow:0 10px 30px rgba(15,36,56,.10);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:16px;
+  }
+  h1,h2,h3,h4,.disp{
+    font-family:'Saira Condensed',sans-serif;
+    letter-spacing:.5px;
+    line-height:1.12;
+  }
+  .scripture{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  section{padding:64px 0;}
+  .eyebrow{
+    display:inline-block;
+    font-family:'Saira Condensed',sans-serif;
+    font-weight:700;
+    font-size:.82rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--verdigris-deep);
+    border-bottom:2px solid var(--gold);
+    padding-bottom:4px;
+    margin-bottom:16px;
+  }
+
+  /* ============ HERO ============ */
+  header.hero{
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(201,162,39,.22), transparent 60%),
+      radial-gradient(900px 420px at -10% 110%, rgba(63,126,116,.28), transparent 60%),
+      var(--navy);
+    color:var(--cream);
+    padding:84px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:8px;
+    background:linear-gradient(90deg,var(--gold),var(--verdigris),var(--gold));
+  }
+  .hero-kicker{
+    font-family:'Saira Condensed',sans-serif;
+    font-weight:600;font-size:.9rem;letter-spacing:4px;text-transform:uppercase;
+    color:var(--gold-soft);margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6.4vw,4.4rem);
+    font-weight:800;text-transform:uppercase;
+    color:#fff;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero-sub{
+    max-width:640px;margin-top:18px;font-size:1.06rem;color:#D9E2E9;
+  }
+  .hero-verse{
+    margin-top:30px;padding:18px 22px;
+    border-left:3px solid var(--gold);
+    background:rgba(255,255,255,.05);
+    border-radius:0 var(--radius) var(--radius) 0;
+    max-width:640px;
+  }
+  .hero-verse .scripture{font-size:1.12rem;color:#F2E9CF;}
+  .hero-verse .ref{
+    display:block;margin-top:8px;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    letter-spacing:2px;font-size:.8rem;color:var(--gold-soft);text-transform:uppercase;
+  }
+  .hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+  .badge{
+    font-family:'Saira Condensed',sans-serif;font-weight:600;font-size:.85rem;
+    letter-spacing:1.5px;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(228,199,102,.55);color:var(--gold-soft);
+  }
+
+  /* ============ SECTION HEADINGS ============ */
+  .sec-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-transform:uppercase;color:var(--navy);}
+  .sec-lede{max-width:720px;margin-top:10px;color:var(--muted);}
+
+  /* ============ INDUSTRY MAP ============ */
+  .grid{display:grid;gap:18px;margin-top:34px;}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:860px){.grid-4{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:1fr;}}
+  @media(max-width:560px){.grid-4{grid-template-columns:1fr;}.grid-2{grid-template-columns:1fr;}}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    box-shadow:var(--shadow);
+  }
+  .card h3{font-size:1.25rem;text-transform:uppercase;color:var(--navy);margin-bottom:8px;}
+  .card p{font-size:.94rem;color:var(--muted);}
+  .card .tag{
+    display:inline-block;margin-bottom:10px;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:.75rem;
+    letter-spacing:2px;text-transform:uppercase;color:#fff;
+    background:var(--verdigris);padding:4px 10px;border-radius:6px;
+  }
+  .card.giant .tag{background:var(--navy-2);}
+  .card.giant{border-top:4px solid var(--gold);}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;}
+  @media(max-width:720px){.stat-row{grid-template-columns:1fr;}}
+  .stat{
+    background:var(--navy);color:var(--cream);
+    border-radius:var(--radius);padding:22px;text-align:center;
+    border-bottom:5px solid var(--gold);
+  }
+  .stat .num{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:2.3rem;color:var(--gold-soft);}
+  .stat .lbl{font-size:.85rem;letter-spacing:.5px;color:#C9D5DE;margin-top:4px;}
+
+  .lesson{
+    margin-top:30px;background:linear-gradient(135deg,var(--verdigris-deep),var(--verdigris));
+    color:#F2FAF7;border-radius:var(--radius);padding:26px;
+  }
+  .lesson h3{color:#fff;text-transform:uppercase;font-size:1.3rem;margin-bottom:8px;}
+  .lesson strong{color:var(--gold-soft);}
+
+  /* ============ TIMELINE / RECIPE CARDS ============ */
+  .timeline{position:relative;margin-top:44px;}
+  .timeline::before{
+    content:"";position:absolute;top:0;bottom:0;left:26px;width:3px;
+    background:linear-gradient(var(--gold),var(--verdigris));
+    border-radius:3px;
+  }
+  .phase{
+    position:relative;
+    margin:0 0 34px 66px;
+  }
+  .phase-dot{
+    position:absolute;left:-66px;top:6px;
+    width:52px;height:52px;border-radius:50%;
+    background:var(--navy);color:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:1.2rem;
+    border:3px solid var(--gold);
+    box-shadow:0 4px 14px rgba(15,36,56,.25);
+  }
+  .recipe-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .recipe-head{
+    background:var(--navy);
+    color:#fff;padding:16px 22px;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;
+  }
+  .recipe-head h3{font-size:1.4rem;text-transform:uppercase;color:#fff;}
+  .recipe-head .when{
+    font-family:'Saira Condensed',sans-serif;font-weight:600;font-size:.85rem;
+    letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);
+    margin-left:auto;
+  }
+  .recipe-body{padding:20px 22px;display:grid;grid-template-columns:1fr 1.4fr;gap:22px;}
+  @media(max-width:720px){.recipe-body{grid-template-columns:1fr;}}
+  .recipe-col h4{
+    font-size:.85rem;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--verdigris-deep);margin-bottom:10px;
+    border-bottom:1px dashed var(--line);padding-bottom:6px;
+  }
+  .recipe-col ul{list-style:none;}
+  .recipe-col li{
+    position:relative;padding-left:22px;margin-bottom:9px;font-size:.93rem;
+  }
+  .recipe-col.ingredients li::before{
+    content:"◆";position:absolute;left:0;color:var(--gold);font-size:.75rem;top:3px;
+  }
+  .recipe-col.method{counter-reset:step;}
+  .recipe-col.method li{padding-left:30px;counter-increment:step;}
+  .recipe-col.method li::before{
+    content:counter(step);
+    position:absolute;left:0;top:1px;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--verdigris);color:#fff;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:.75rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .plated{
+    grid-column:1 / -1;
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;font-size:.9rem;color:var(--ink);
+  }
+  .plated strong{color:var(--verdigris-deep);text-transform:uppercase;font-family:'Saira Condensed',sans-serif;letter-spacing:1.5px;font-size:.8rem;margin-right:8px;}
+
+  /* ============ CUISINE PILLARS ============ */
+  .cuisine .card{border-top:5px solid var(--gold);}
+  .cuisine .card.african{border-top-color:var(--pepper);}
+  .cuisine .card.inter{border-top-color:var(--verdigris);}
+  .dishes{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;}
+  .dish{
+    font-size:.8rem;font-weight:500;
+    background:var(--cream);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;color:var(--ink);
+  }
+
+  /* ============ CHECKLIST ============ */
+  .check-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;}
+  @media(max-width:760px){.check-cols{grid-template-columns:1fr;}}
+  .checklist{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;
+  }
+  .checklist h3{
+    text-transform:uppercase;font-size:1.2rem;color:var(--navy);
+    padding-bottom:10px;margin-bottom:14px;border-bottom:3px solid var(--gold);
+  }
+  .checklist.us h3{border-bottom-color:var(--verdigris);}
+  .checklist ul{list-style:none;}
+  .checklist li{
+    position:relative;padding-left:30px;margin-bottom:11px;font-size:.93rem;
+  }
+  .checklist li::before{
+    content:"✓";
+    position:absolute;left:0;top:0;
+    width:20px;height:20px;border-radius:6px;
+    background:var(--gold);color:var(--navy);
+    font-weight:700;font-size:.8rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .checklist.us li::before{background:var(--verdigris);color:#fff;}
+  .checklist li strong{color:var(--navy);}
+
+  /* ============ ROLE MODELS ============ */
+  .models .card{position:relative;}
+  .models .flag{
+    position:absolute;top:16px;right:16px;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:.72rem;
+    letter-spacing:2px;text-transform:uppercase;
+    color:var(--pepper);border:1px solid var(--pepper);
+    padding:3px 9px;border-radius:6px;
+  }
+  .models .card h3{padding-right:60px;}
+
+  /* ============ VIRTUES ============ */
+  .virtues{background:var(--navy);color:var(--cream);}
+  .virtues .sec-title{color:#fff;}
+  .virtues .eyebrow{color:var(--gold-soft);border-bottom-color:var(--gold);}
+  .virtue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;}
+  @media(max-width:760px){.virtue-grid{grid-template-columns:1fr;}}
+  .virtue{
+    border:1px solid rgba(228,199,102,.35);
+    border-radius:var(--radius);padding:22px;
+    background:rgba(255,255,255,.04);
+  }
+  .virtue h3{color:var(--gold-soft);text-transform:uppercase;font-size:1.15rem;margin-bottom:8px;}
+  .virtue p{font-size:.92rem;color:#C9D5DE;}
+  .virtue .scripture{display:block;margin-top:12px;font-size:.95rem;color:#EFE6CB;}
+  .virtue .ref{
+    font-family:'Saira Condensed',sans-serif;font-style:normal;font-weight:700;
+    font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--navy);
+    color:#9FB0BD;
+    text-align:center;
+    padding:44px 22px 38px;
+    border-top:8px solid var(--gold);
+  }
+  footer .scripture{color:#E9DFC2;font-size:1.05rem;}
+  footer .glory{
+    margin-top:16px;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    letter-spacing:4px;text-transform:uppercase;font-size:.85rem;color:var(--gold-soft);
+  }
+  footer .studio{margin-top:8px;font-size:.78rem;letter-spacing:1px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-kicker">Cornerstone Studio · Career &amp; Business Roadmap</div>
+    <h1>Marvelous:<br>From First Apron to <span class="accent">Restaurant Owner</span></h1>
+    <p class="hero-sub">A step-by-step map of the professional catering &amp; hospitality world — what it is, who leads it, and the baby steps that take you from Gloucestershire College, Cheltenham to owning restaurants serving continental, intercontinental and African cuisine.</p>
+    <div class="hero-verse">
+      <span class="scripture">"Seest thou a man diligent in his business? he shall stand before kings; he shall not stand before mean men."</span>
+      <span class="ref">Proverbs 22:29 · KJV</span>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Gloucestershire College · Cheltenham</span>
+      <span class="badge">Catering &amp; Hospitality</span>
+      <span class="badge">UK ➝ Global Vision</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= WHAT IS PROFESSIONAL CATERING ================= -->
+<section id="industry">
+  <div class="wrap">
+    <span class="eyebrow">Part One · Know the Field</span>
+    <h2 class="sec-title">What Professional Catering Actually Is</h2>
+    <p class="sec-lede">"Catering" is far bigger than cooking for parties. It is a global industry with four main arenas — and a professional caterer understands all of them, even if she masters one first.</p>
+
+    <div class="grid grid-4">
+      <div class="card">
+        <span class="tag">Arena 1</span>
+        <h3>Contract Catering</h3>
+        <p>Feeding organisations daily — offices, hospitals, schools, universities, sports stadiums, airlines. This is where the biggest money in the industry lives. Long contracts, huge volumes.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Arena 2</span>
+        <h3>Event Catering</h3>
+        <p>Weddings, corporate functions, church programmes, festivals, private parties. Project-based, high-margin, reputation-driven. The classic entry point for independent caterers.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Arena 3</span>
+        <h3>Restaurants &amp; Food Service</h3>
+        <p>Fixed-site dining — from street food and quick-service to fine dining. Marvelous's destination: multi-cuisine restaurants under her own brand.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Arena 4</span>
+        <h3>Private &amp; Specialist</h3>
+        <p>Private chef work, meal-prep subscriptions, yachts and cruise ships, hotels, patisserie. Specialist skills command premium prices.</p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="num">$73bn+</div>
+        <div class="lbl">US contract catering market (2024), heading past $110bn by 2030</div>
+      </div>
+      <div class="stat">
+        <div class="num">3 Giants</div>
+        <div class="lbl">Compass Group (UK-born), Aramark &amp; Sodexo hold over half the US market</div>
+      </div>
+      <div class="stat">
+        <div class="num">5,500+</div>
+        <div class="lbl">Catering companies in the UK — most are small, independent &amp; thriving in niches</div>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:26px;">
+      <div class="card giant">
+        <span class="tag">Giant · UK</span>
+        <h3>Compass Group</h3>
+        <p>The world's largest food-service company — and it is British. Proof that a UK catering business can grow to serve millions of meals a day across the globe. Started from school and workplace meals.</p>
+      </div>
+      <div class="card giant">
+        <span class="tag">Giant · US</span>
+        <h3>Aramark</h3>
+        <p>Philadelphia-based, roughly $17bn revenue. Feeds hospitals, universities and stadiums. Its strength: systems — food safety, logistics, trained teams — repeated flawlessly at scale.</p>
+      </div>
+      <div class="card giant">
+        <span class="tag">Giant · France/US</span>
+        <h3>Sodexo</h3>
+        <p>Global caterer famous for bundling food with full hospitality services. Its stadium &amp; venues arm (Sodexo Live!) shows how catering and experiences combine.</p>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h3>The Lesson Hidden in the Giants</h3>
+      <p>The giants win on <strong>scale, purchasing power and systems</strong>. But independents win on what giants cannot do: <strong>local roots, personal service, and distinctive cuisine</strong>. A caterer offering authentic African dishes alongside continental and intercontinental menus occupies a niche the giants will never touch. Marvelous's vision is not competing with Compass — it is doing what Compass cannot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE BABY STEPS ================= -->
+<section id="roadmap" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <span class="eyebrow">Part Two · The Recipe</span>
+    <h2 class="sec-title">Baby Steps: Six Phases from Student to Owner</h2>
+    <p class="sec-lede">Each phase is written like a recipe card — the <strong>ingredients</strong> you need going in, the <strong>method</strong> to follow, and what the finished dish looks like when the phase is done.</p>
+
+    <div class="timeline">
+
+      <!-- PHASE 1 -->
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="recipe-card">
+          <div class="recipe-head">
+            <h3>Foundation — College Year One</h3>
+            <span class="when">Level 1–2 · Year 1</span>
+          </div>
+          <div class="recipe-body">
+            <div class="recipe-col ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                <li>Enrolment at GC Cheltenham (Catering &amp; Hospitality)</li>
+                <li>Chef whites &amp; kit (Russums — wait for enrolment confirmation)</li>
+                <li>A notebook that goes everywhere — recipes, corrections, ideas</li>
+                <li>Humility &amp; hunger to learn</li>
+              </ul>
+            </div>
+            <div class="recipe-col method">
+              <h4>Method</h4>
+              <ul>
+                <li>Master the fundamentals: knife skills, food safety, mise en place — nothing at the top works without these.</li>
+                <li>Take Number One Restaurant service seriously; treat every public diner as a paying customer of "her" business.</li>
+                <li>Complete the one-week work experience block and ask for extra shifts.</li>
+                <li>Attend every masterclass, trip and guest-chef session — collect contacts, not just recipes.</li>
+                <li>Start a simple Instagram/TikTok food page — document dishes from day one. This becomes her portfolio.</li>
+              </ul>
+            </div>
+            <div class="plated"><strong>Plated ✓</strong> Level 2 Certificate, basic food hygiene competence, first industry contacts, a growing dish portfolio online.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="recipe-card">
+          <div class="recipe-head">
+            <h3>Craft — Specialise &amp; Certify</h3>
+            <span class="when">Level 2–3 · Years 2–3</span>
+          </div>
+          <div class="recipe-body">
+            <div class="recipe-col ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                <li>Progression: Professional Cookery L2 → Level 3</li>
+                <li>Level 3 Food Hygiene &amp; Safety certificate (supervisor level)</li>
+                <li>Part-time job in a real kitchen (pub, hotel, caterer)</li>
+                <li>First recipe file for her three cuisines</li>
+              </ul>
+            </div>
+            <div class="recipe-col method">
+              <h4>Method</h4>
+              <ul>
+                <li>Choose the progression route: Professional Cookery, or Patisserie if desserts call — both feed the restaurant dream.</li>
+                <li>Work weekends in industry; GC's 100-hour professional development target is a minimum, not a maximum.</li>
+                <li>Begin building the signature menu file: 10 continental, 10 intercontinental, 10 African dishes she can execute excellently.</li>
+                <li>Cater small events free or at cost — church programmes, family functions — and photograph everything.</li>
+                <li>Learn allergen law (Natasha's Law) cold — it is life-and-death and inspectors check it.</li>
+              </ul>
+            </div>
+            <div class="plated"><strong>Plated ✓</strong> Level 3 qualification, supervisor-level hygiene certificate, a tested 30-dish signature file, and real event photos.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="recipe-card">
+          <div class="recipe-head">
+            <h3>Industry Years — Earn While Learning</h3>
+            <span class="when">Ages ~19–22</span>
+          </div>
+          <div class="recipe-body">
+            <div class="recipe-col ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                <li>Full-time role: commis chef → chef de partie, or hospitality supervisor apprenticeship</li>
+                <li>Savings discipline — a "seed fund" account from day one</li>
+                <li>Exposure to at least two kinds of operation (e.g. hotel + event caterer)</li>
+              </ul>
+            </div>
+            <div class="recipe-col method">
+              <h4>Method</h4>
+              <ul>
+                <li>Work inside excellent businesses and study them, not just cook in them: how do they cost menus? Roster staff? Handle suppliers? Manage waste?</li>
+                <li>Aim to touch every station: prep, sauce, grill, pastry, front-of-house, and — crucially — a stint helping with ordering and stock.</li>
+                <li>Consider the Hospitality Supervision Level 3 apprenticeship to learn management on someone else's payroll.</li>
+                <li>Save 10–20% of every paycheque into the seed fund. Businesses are born from savings and discipline before loans.</li>
+                <li>Keep the side catering alive: 1–2 paid events a month builds brand, cashflow and confidence.</li>
+              </ul>
+            </div>
+            <div class="plated"><strong>Plated ✓</strong> 2–3 years of real industry experience, management exposure, a seed fund growing, and a personal brand with paying clients.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase">
+        <div class="phase-dot">4</div>
+        <div class="recipe-card">
+          <div class="recipe-head">
+            <h3>First Business — The Catering Company</h3>
+            <span class="when">The Launch</span>
+          </div>
+          <div class="recipe-body">
+            <div class="recipe-col ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                <li>Registered business (UK: register food business with the local council at least 28 days before trading — it is free)</li>
+                <li>Registered kitchen: home kitchen (inspected), rented commercial kitchen, or church/community kitchen</li>
+                <li>Public liability &amp; product insurance</li>
+                <li>HACCP-based food safety plan (Safer Food, Better Business pack)</li>
+                <li>Simple pricing model: food cost ×3–4 as a starting rule</li>
+              </ul>
+            </div>
+            <div class="recipe-col method">
+              <h4>Method</h4>
+              <ul>
+                <li>Start lean: event catering &amp; private dining, no premises. Weddings, church functions, corporate lunches, African celebrations (naming ceremonies, milestone birthdays) are the beachhead.</li>
+                <li>Aim for a 5-star food hygiene rating on the first inspection — it is her best free marketing.</li>
+                <li>Price properly: food + labour + transport + overhead + profit. Never "just cover ingredients."</li>
+                <li>Systemise from event one: booking form, deposit policy (30–50%), standard menus, packing checklists.</li>
+                <li>Reinvest profit; target consistent monthly bookings before any thought of premises.</li>
+              </ul>
+            </div>
+            <div class="plated"><strong>Plated ✓</strong> A legal, insured, 5-star-rated catering company with repeat clients and 12+ months of profitable trading records — the exact evidence banks and landlords ask for.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase">
+        <div class="phase-dot">5</div>
+        <div class="recipe-card">
+          <div class="recipe-head">
+            <h3>First Restaurant — Bricks &amp; Mortar</h3>
+            <span class="when">The Flagship</span>
+          </div>
+          <div class="recipe-body">
+            <div class="recipe-col ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                <li>Trading history &amp; a written business plan with 12-month cashflow forecast</li>
+                <li>Capital: savings + possibly Start Up Loan (UK govt-backed, up to £25k per director) or SBA loan (US)</li>
+                <li>Site with footfall matching the concept — test with a pop-up or food-hall stall first</li>
+                <li>Premises licence, alcohol licence if serving, planning use class (UK: Class E)</li>
+                <li>A core team of 3–5 she has personally trained</li>
+              </ul>
+            </div>
+            <div class="recipe-col method">
+              <h4>Method</h4>
+              <ul>
+                <li>De-risk with a pop-up, supper club or food-hall residency for 3–6 months — prove the tri-cuisine concept before signing a lease.</li>
+                <li>Open with a focused menu: her best 5–6 dishes per cuisine, executed perfectly, rather than 60 dishes done averagely.</li>
+                <li>Keep the catering arm running — it smooths cashflow through the restaurant's slow early months.</li>
+                <li>Watch three numbers weekly: food cost % (target 28–32%), labour % (target under ~30%), and covers per service.</li>
+                <li>Build community: church groups, African diaspora associations, local business lunches — loyalty beats advertising.</li>
+              </ul>
+            </div>
+            <div class="plated"><strong>Plated ✓</strong> A profitable flagship restaurant with a reputation for African, continental and intercontinental excellence — and documented systems that can be repeated.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 6 -->
+      <div class="phase">
+        <div class="phase-dot">6</div>
+        <div class="recipe-card">
+          <div class="recipe-head">
+            <h3>Multiply — The Restaurant Group</h3>
+            <span class="when">The Vision Fulfilled</span>
+          </div>
+          <div class="recipe-body">
+            <div class="recipe-col ingredients">
+              <h4>Ingredients</h4>
+              <ul>
+                <li>An operations manual — every recipe, process and standard written down</li>
+                <li>Managers grown from within (the Phase 1 habit of teaching pays off here)</li>
+                <li>Central supplier agreements &amp; possibly a central production kitchen</li>
+                <li>Accountant, solicitor, and a board of wise counsel</li>
+              </ul>
+            </div>
+            <div class="recipe-col method">
+              <h4>Method</h4>
+              <ul>
+                <li>Open site two only when site one runs profitably without her in the kitchen daily.</li>
+                <li>Choose the growth route: owned sites, franchising, or a hybrid (Enish, the Nigerian restaurant chain, grew from one London site to multiple countries this way).</li>
+                <li>Let each site keep the tri-cuisine identity while adapting 20% of the menu to its neighbourhood.</li>
+                <li>Give back: apprenticeships for young people from church and community — the business becomes a ministry of opportunity.</li>
+              </ul>
+            </div>
+            <div class="plated"><strong>Plated ✓</strong> A multi-site restaurant and catering group carrying her name and standard — diligent in her business, standing before kings.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUISINE PILLARS ================= -->
+<section id="cuisine" class="cuisine">
+  <div class="wrap">
+    <span class="eyebrow">Part Three · The Signature</span>
+    <h2 class="sec-title">Three Cuisines, One Table</h2>
+    <p class="sec-lede">The brand promise: every guest finds home on the menu. Building a tested signature file across all three pillars is Marvelous's core creative work from Phase 2 onward.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="tag" style="background:var(--gold);color:var(--navy);">Pillar 1</span>
+        <h3>Continental</h3>
+        <p>Classical European technique — the backbone of professional training and the language of fine dining worldwide.</p>
+        <div class="dishes">
+          <span class="dish">Beef Wellington</span><span class="dish">Coq au Vin</span><span class="dish">Risotto</span><span class="dish">Roast dinners</span><span class="dish">Pâtisserie</span>
+        </div>
+      </div>
+      <div class="card inter">
+        <span class="tag">Pillar 2</span>
+        <h3>Intercontinental</h3>
+        <p>The global crowd-pleasers — fusion and international favourites that make the menu accessible to every guest.</p>
+        <div class="dishes">
+          <span class="dish">Grilled seafood platters</span><span class="dish">Curries</span><span class="dish">Stir-fries</span><span class="dish">Peri-peri chicken</span><span class="dish">Gourmet burgers</span>
+        </div>
+      </div>
+      <div class="card african">
+        <span class="tag" style="background:var(--pepper);">Pillar 3</span>
+        <h3>African</h3>
+        <p>The heart of the brand — authentic West African and pan-African dishes now winning Michelin stars and mainstream UK acclaim.</p>
+        <div class="dishes">
+          <span class="dish">Jollof rice</span><span class="dish">Egusi &amp; pounded yam</span><span class="dish">Suya</span><span class="dish">Moi moi</span><span class="dish">Pepper soup</span><span class="dish">Chin chin &amp; puff puff</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLE MODELS ================= -->
+<section id="models" class="models" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <span class="eyebrow">Part Four · Proof It Can Be Done</span>
+    <h2 class="sec-title">Businesses to Study</h2>
+    <p class="sec-lede">Real operators whose paths mirror pieces of Marvelous's vision. Studying them (visit, eat, read interviews) is homework, not tourism.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="flag">UK · Chain</span>
+        <h3>Enish</h3>
+        <p>Nigerian restaurant chain that grew from one London site into multiple UK locations and abroad — the clearest existing template for an African-cuisine restaurant group born in Britain.</p>
+      </div>
+      <div class="card">
+        <span class="flag">UK · Fine Dining</span>
+        <h3>Ikoyi, Akoko &amp; Chishuru</h3>
+        <p>London's West African fine-dining wave — Michelin-starred and critically celebrated — proving African cuisine commands the very top of the market, not just the community niche.</p>
+      </div>
+      <div class="card">
+        <span class="flag">UK · Scale</span>
+        <h3>Compass Group</h3>
+        <p>From British catering roots to the world's largest food-service company. Study it for one thing: how systems, training and food safety scale hospitality without losing standards.</p>
+      </div>
+      <div class="card">
+        <span class="flag">US · Events</span>
+        <h3>Independent US caterers</h3>
+        <p>America's thriving regional event caterers (wedding, corporate, cultural celebrations) show the event-first launch model: no premises, high margins, brand built one function at a time — exactly Phase 4.</p>
+      </div>
+    </div>
+
+    <div class="check-cols">
+      <div class="checklist">
+        <h3>UK Legal Essentials</h3>
+        <ul>
+          <li><strong>Register the food business</strong> with the local council ≥28 days before trading (free).</li>
+          <li><strong>Food Hygiene certificates</strong> — Level 2 to work, Level 3 to supervise.</li>
+          <li><strong>HACCP food safety plan</strong> — the FSA's "Safer Food, Better Business" pack.</li>
+          <li><strong>Allergen compliance</strong> — Natasha's Law full-ingredient labelling on pre-packed food.</li>
+          <li><strong>Food Hygiene Rating</strong> — aim for 5 stars; displayed publicly.</li>
+          <li><strong>Insurance</strong> — public liability, product liability, employer's liability when hiring.</li>
+          <li><strong>Structure &amp; tax</strong> — sole trader or limited company; VAT registration at the threshold.</li>
+          <li><strong>Premises</strong> — Class E planning use, premises &amp; alcohol licences for a restaurant.</li>
+        </ul>
+      </div>
+      <div class="checklist us">
+        <h3>US Equivalents (Future Expansion)</h3>
+        <ul>
+          <li><strong>Food handler / manager permits</strong> — e.g. ServSafe certification, required by most states.</li>
+          <li><strong>Health department licence</strong> &amp; kitchen inspection per county.</li>
+          <li><strong>Business licence, EIN &amp; state registration</strong> (LLC is the common structure).</li>
+          <li><strong>Catering licence</strong> — rules vary by state; many require a commercial kitchen.</li>
+          <li><strong>Liability insurance</strong> &amp; liquor licence if serving alcohol.</li>
+          <li><strong>SBA loans</strong> — the US small-business funding route for the restaurant phase.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIRTUES ================= -->
+<section class="virtues">
+  <div class="wrap">
+    <span class="eyebrow">Part Five · The Secret Ingredients</span>
+    <h2 class="sec-title">What the Certificates Can't Teach</h2>
+    <div class="virtue-grid">
+      <div class="virtue">
+        <h3>Diligence</h3>
+        <p>Consistency is the whole business. The caterer who delivers excellently every single time — not occasionally — is the one who is recommended, rebooked and promoted.</p>
+        <span class="scripture">"Whatsoever thy hand findeth to do, do it with thy might." <span class="ref">Eccl. 9:10</span></span>
+      </div>
+      <div class="virtue">
+        <h3>Stewardship</h3>
+        <p>Master small money before big money: food costing, waste control, saving the seed fund. She who is faithful in the £100 event will be trusted with the £100,000 site.</p>
+        <span class="scripture">"Thou hast been faithful over a few things, I will make thee ruler over many things." <span class="ref">Matt. 25:21</span></span>
+      </div>
+      <div class="virtue">
+        <h3>Hospitality</h3>
+        <p>The industry's very name is a Bible word. Guests remember how they were made to feel long after they forget the seasoning. Service is the ministry inside the business.</p>
+        <span class="scripture">"Use hospitality one to another without grudging." <span class="ref">1 Pet. 4:9</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <p class="scripture">"And let us not be weary in well doing: for in due season we shall reap, if we faint not." — Galatians 6:9</p>
+    <p class="glory">Glory to God Alone</p>
+    <p class="studio">Cornerstone Studio · Prepared for Marvelous · AMHG</p>
+  </div>
+</footer>
+
+</body>
+</html>
