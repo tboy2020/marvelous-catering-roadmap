@@ -749,9 +749,13 @@
 <script>
 (function(){
   if(!('speechSynthesis' in window)) return;
-  var synth=window.speechSynthesis, voice=null, rate=0.9;
-  function pick(){ var vs=synth.getVoices(), i; for(i=0;i<vs.length;i++){ if(/en[-_]GB/i.test(vs[i].lang)){voice=vs[i];return;} } for(i=0;i<vs.length;i++){ if(/^en/i.test(vs[i].lang)){voice=vs[i];return;} } }
-  pick(); try{ synth.onvoiceschanged=pick; }catch(e){}
+  var synth=window.speechSynthesis, voices=[], voice=null;
+  var rate=parseFloat(localStorage.getItem('cat_rate')||'0.9')||0.9;
+  var savedVoiceName=localStorage.getItem('cat_voice')||'';
+  function englishVoices(){ var vs=synth.getVoices()||[]; var en=[]; for(var i=0;i<vs.length;i++){ if(/^en/i.test(vs[i].lang)) en.push(vs[i]); } return en.length?en:vs; }
+  function pickDefault(){ var en=englishVoices(),i; for(i=0;i<en.length;i++){ if(/en[-_]GB/i.test(en[i].lang)) return en[i]; } return en[0]||null; }
+  function loadVoices(){ voices=englishVoices(); voice=null; if(savedVoiceName){ for(var i=0;i<voices.length;i++){ if(voices[i].name===savedVoiceName){ voice=voices[i]; break; } } } if(!voice) voice=pickDefault(); fillVoiceSelect(); }
+  try{ synth.onvoiceschanged=loadVoices; }catch(e){}
   var stopBtn=document.createElement('button');
   stopBtn.type='button'; stopBtn.textContent='■ Stop reading';
   stopBtn.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:99998;display:none;background:#B5432A;color:#fff;border:none;font-weight:800;font-family:inherit;padding:12px 22px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;font-size:15px;';
@@ -762,10 +766,11 @@
   function speakText(text){
     stopAll();
     var parts=(text||'').replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[text]; var i=0;
-    function nx(){ if(i>=parts.length){ hideStop(); return; } var p=(parts[i]||'').trim(); if(!p){ i++; return nx(); } var u=new SpeechSynthesisUtterance(p); if(voice)u.voice=voice; u.lang='en-GB'; u.rate=rate; u.onend=function(){ i++; nx(); }; u.onerror=function(){ i++; nx(); }; synth.speak(u); }
+    function nx(){ if(i>=parts.length){ hideStop(); return; } var p=(parts[i]||'').trim(); if(!p){ i++; return nx(); } var u=new SpeechSynthesisUtterance(p); if(voice)u.voice=voice; u.lang=(voice&&voice.lang)||'en-GB'; u.rate=rate; u.onend=function(){ i++; nx(); }; u.onerror=function(){ i++; nx(); }; synth.speak(u); }
     showStop(); nx();
   }
-  function speakWord(w){ stopAll(); var u=new SpeechSynthesisUtterance(w); if(voice)u.voice=voice; u.lang='en-GB'; u.rate=Math.min(rate,0.9); synth.speak(u); }
+  function speakWord(w){ stopAll(); var u=new SpeechSynthesisUtterance(w); if(voice)u.voice=voice; u.lang=(voice&&voice.lang)||'en-GB'; u.rate=Math.min(rate,0.9); synth.speak(u); }
+  function speakSample(){ stopAll(); var u=new SpeechSynthesisUtterance('Hello Marvelous. This is your reading voice.'); if(voice)u.voice=voice; u.lang=(voice&&voice.lang)||'en-GB'; u.rate=rate; synth.speak(u); }
   function blockText(el){ var c=el.cloneNode(true); var b=c.querySelectorAll('button'); for(var i=0;i<b.length;i++){ if(b[i].parentNode) b[i].parentNode.removeChild(b[i]); } return c.innerText||c.textContent||''; }
   function mkBtn(label){ var b=document.createElement('button'); b.type='button'; b.textContent=label; b.style.cssText='display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:#12233b;color:#fff;border:none;font-weight:700;font-family:inherit;padding:11px 17px;border-radius:12px;cursor:pointer;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);'; return b; }
   var blocks=document.querySelectorAll('header.hero, section');
@@ -774,8 +779,24 @@
     var anchor=sec.querySelector('.hero-sub') || sec.querySelector('.sec-lede') || sec.querySelector('.sec-title') || sec.querySelector('h1,h2');
     if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(btn, anchor.nextSibling); } else { sec.insertBefore(btn, sec.firstChild); }
   })(blocks[s]); }
+  /* voice + speed control (top-right) */
+  var vc=document.createElement('div'); vc.style.cssText='position:fixed;top:10px;right:10px;z-index:99999;font-family:Arial,sans-serif;';
+  var vbtn=document.createElement('button'); vbtn.type='button'; vbtn.textContent='🔊 Voice'; vbtn.style.cssText='background:#12233b;color:#fff;border:none;font-weight:700;padding:8px 13px;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;font-size:13px;';
+  var panel=document.createElement('div'); panel.style.cssText='display:none;position:absolute;top:44px;right:0;width:260px;max-width:86vw;background:#fff;border:1px solid #e0e0e0;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.28);padding:14px;';
+  var ttl=document.createElement('div'); ttl.textContent='Reading voice'; ttl.style.cssText='font-weight:800;color:#12233b;margin-bottom:8px;font-size:15px;'; panel.appendChild(ttl);
+  var sel=document.createElement('select'); sel.style.cssText='width:100%;padding:9px;border:1px solid #ccc;border-radius:9px;font-size:14px;max-width:100%;'; panel.appendChild(sel);
+  var rlabel=document.createElement('div'); rlabel.textContent='Speed'; rlabel.style.cssText='font-weight:700;color:#12233b;margin:12px 0 4px;'; panel.appendChild(rlabel);
+  var rrange=document.createElement('input'); rrange.type='range'; rrange.min='0.6'; rrange.max='1.1'; rrange.step='0.05'; rrange.value=String(rate); rrange.style.cssText='width:100%;'; panel.appendChild(rrange);
+  var test=document.createElement('button'); test.type='button'; test.textContent='▶ Test voice'; test.style.cssText='margin-top:12px;width:100%;background:#B5432A;color:#fff;border:none;font-weight:700;padding:9px;border-radius:10px;cursor:pointer;font-size:14px;'; panel.appendChild(test);
+  vc.appendChild(vbtn); vc.appendChild(panel); document.body.appendChild(vc);
+  function fillVoiceSelect(){ if(!sel) return; sel.innerHTML=''; for(var i=0;i<voices.length;i++){ var o=document.createElement('option'); o.value=String(i); o.textContent=voices[i].name.replace(/Microsoft |Google /,'')+' — '+voices[i].lang; if(voice && voices[i].name===voice.name) o.selected=true; sel.appendChild(o); } }
+  vbtn.onclick=function(){ panel.style.display=(panel.style.display==='none')?'block':'none'; };
+  sel.onchange=function(){ var i=parseInt(this.value,10); if(voices[i]){ voice=voices[i]; savedVoiceName=voice.name; localStorage.setItem('cat_voice', voice.name); } };
+  rrange.oninput=function(){ rate=parseFloat(this.value)||0.9; localStorage.setItem('cat_rate', String(rate)); };
+  test.onclick=function(){ speakSample(); };
   function wordAtPoint(x,y){ var node=null,off=0; if(document.caretRangeFromPoint){ var r=document.caretRangeFromPoint(x,y); if(r){node=r.startContainer;off=r.startOffset;} } else if(document.caretPositionFromPoint){ var p=document.caretPositionFromPoint(x,y); if(p){node=p.offsetNode;off=p.offset;} } if(!node||node.nodeType!==3) return ''; var t=node.nodeValue||''; var isW=function(c){return c&&/[A-Za-z0-9'\u00C0-\u024F\u2019]/.test(c);}; var a=off,b=off; while(a>0&&isW(t.charAt(a-1)))a--; while(b<t.length&&isW(t.charAt(b)))b++; return t.slice(a,b).replace(/[\u2019]/g,"'").trim(); }
-  document.addEventListener('click', function(ev){ var t=ev.target; if(!t||!t.closest) return; if(t.closest('button,a,input,textarea,select,label')) return; var sel=window.getSelection(); if(sel&&sel.rangeCount&&!sel.getRangeAt(0).collapsed) return; var w=wordAtPoint(ev.clientX,ev.clientY); if(w&&w.length) speakWord(w); });
+  document.addEventListener('click', function(ev){ var t=ev.target; if(!t||!t.closest) return; if(panel.style.display==='block' && !vc.contains(t)){ panel.style.display='none'; } if(t.closest('button,a,input,textarea,select,label')) return; var sel2=window.getSelection(); if(sel2&&sel2.rangeCount&&!sel2.getRangeAt(0).collapsed) return; var w=wordAtPoint(ev.clientX,ev.clientY); if(w&&w.length) speakWord(w); });
+  loadVoices();
 })();
 </script>
 </body>
